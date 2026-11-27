@@ -1,532 +1,124 @@
 <!doctype html>
-<html lang="ru" data-bs-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Админ — Grand SAMP shop</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lonexs Shop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{background:#12140f}
-.card{background:#1d2018}
-.navbar{background:#232719!important}
-#flashAlert{display:none}
-pre{font-size:12px;background:#0d0f0a;color:#cfe3ff;border:1px solid #2c322a}
+*{box-sizing:border-box}html{min-height:100%;background:#080710;color:#f7f6ff;font:15px system-ui,sans-serif}body{max-width:640px;margin:auto;padding:14px 13px 100px;min-height:100vh;background:radial-gradient(ellipse at 5% 0%,#241337,transparent 55%)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit;background:#242333;border-radius:12px;padding:12px;font-weight:650}button:disabled{opacity:.6}.primary,.on{background:linear-gradient(120deg,#8254fa,#5226ca)}main>*,section>*{margin:0 0 12px}h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:19px}h3{font-size:16px}small,.muted{color:#aaa5b9}.row,header,nav,.between{display:flex;gap:8px;align-items:center}.between,header{justify-content:space-between}.card,header{background:#1b1926;border:1px solid #302b3e;border-radius:17px;padding:14px}.brand{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#9a74ff,#3d167a);font-size:24px;font-weight:900}.grow{flex:1}.cats,.grid{display:grid;gap:8px}.cats{grid-template-columns:repeat(3,1fr)}.cats button{display:grid;gap:3px;place-items:center;padding:9px}.cats b,nav b{color:#c5adff;font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0}.thumb,.blank{width:100%;aspect-ratio:1.57;object-fit:cover;background:#222331}.pad{padding:12px;display:grid;gap:10px;flex:1}.pad strong{align-self:end;font-size:19px}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,640px);background:#17151ff5;border:1px solid #322e40;border-radius:16px 16px 0 0;padding:5px 5px max(6px,env(safe-area-inset-bottom));z-index:2}nav button{flex:1;display:grid;gap:2px;font-size:12px;background:none}nav .on{background:#632dd6}input,textarea,select{color:inherit;background:#111017;border:1px solid #3b3549;border-radius:10px;padding:11px;width:100%;min-width:0}textarea{resize:vertical;min-height:80px}label{display:grid;gap:5px;font-size:13px;color:#c6c0d1;margin:9px 0}.gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;border-radius:12px}.gallery img{width:100%;flex:none;scroll-snap-align:start;aspect-ratio:1.75;object-fit:cover}.feature{padding:9px 0;border-bottom:1px solid #302c39}.feature:before{content:'✓';color:#77dcad;margin-right:9px}dialog{width:min(92%,440px);border:1px solid #494057;background:#1c1927;color:white;border-radius:16px}dialog::backdrop{background:#000a}#toast{position:fixed;bottom:83px;left:50%;transform:translateX(-50%);background:#403552;color:white;border-radius:12px;padding:9px 15px;z-index:4;max-width:90%}.bubble{white-space:pre-wrap;overflow-wrap:anywhere}.staff{border-left:3px solid #9862fa}.stack{display:grid;gap:10px}.link{background:none;color:#c3a8ff;padding:6px}.badge{font-size:12px;color:#d2bcff}.wide{width:100%}
+dialog.payment{width:min(90%,390px);background:#20212e;padding:21px;border:1px solid #414251;border-radius:22px}dialog.payment::backdrop{background:#020308bb;backdrop-filter:blur(5px)}.payment .coin{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#302b47;color:#bc9cff;font-size:22px;font-weight:bold}.payment button{width:100%;background:#292a38;border:1px solid #3a3a48;padding:14px}.legal p{line-height:1.5}.legal h3{margin-top:16px}
+nav{bottom:0;width:min(100%,640px);padding:7px 4px max(7px,env(safe-area-inset-bottom));gap:4px;border:1px solid #2b2938;border-radius:22px 22px 0 0;background:#15151e;box-shadow:0 -3px 22px #09071455}
+nav[hidden]{display:none}
+nav button{min-width:0;min-height:clamp(54px,17vw,72px);padding:6px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:19px;color:#8e8da4;background:transparent;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.2px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;background:linear-gradient(120deg,#7746f7,#592bdb);box-shadow:0 4px 18px #6434e558}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.store-brand,.promo-card{padding:clamp(14px,4.2vw,22px);border:1px solid #30283d;border-radius:24px;background:linear-gradient(120deg,#231932,#16121f);margin-bottom:18px}.store-brand{display:flex;justify-content:flex-start;gap:15px}.store-brand img{width:clamp(56px,16vw,72px);aspect-ratio:1;object-fit:cover;border-radius:18px}.store-brand h1{font-weight:900;font-size:clamp(20px,5.6vw,26px)}.store-brand small,.promo-copy small{display:block;margin-top:3px;font-weight:600;color:#9992a9}.promo-card{background:linear-gradient(115deg,#302047,#1c172a)}.promo-copy{display:flex;align-items:center;gap:12px;margin-bottom:16px}.promo-copy h3{font-size:19px;font-weight:850}.promo-copy i{background:#392b58;border:1px solid #51436d;border-radius:15px;width:46px;height:46px;display:grid;place-items:center;color:#b294ff;flex:none}.promo-card form{margin:0}.promo-card input,.promo-card button{height:56px;border-radius:15px}.cats{gap:9px}.cats button{height:clamp(70px,20vw,91px);border:1px solid #2b2837;border-radius:19px;background:#1a1923;color:#aba7bc;font-weight:800;gap:7px}.cats button.on{background:linear-gradient(135deg,#7241e4,#45239f);border-color:#8059dd;color:white}.cats svg,.promo-copy svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.cats svg{color:#9875ff}.cats .on svg{color:white}
 </style>
-</head>
-<body>
-<nav class="navbar navbar-expand-lg mb-3">
-<div class="container-fluid">
-<a class="navbar-brand" href="index.html">⚙️ Grand SAMP shop</a>
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#n"><span class="navbar-toggler-icon"></span></button>
-<div class="collapse navbar-collapse" id="n">
-<ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="index.html">📊 Главная</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#users">👥 Пользователи</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#orders">🧾 Заказы</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#categories">📖 Категории</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#products">🛒 Товары</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#coupons">🎟 Купоны</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#topups">💰 Пополнения</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#broadcast">📢 Рассылка</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#settings">⚙️ Настройки</a></li>
-</ul>
-<a class="btn btn-sm btn-outline-secondary" href="index.html#login">Выйти</a>
-</div>
-</div>
-</nav>
-<div class="container-fluid pb-5">
-<div id="flashAlert" class="alert alert-info py-2 mt-3"></div>
-<div class="card">
-<div class="card-body" id="contentBody">
-<div class="text-center text-secondary">Загрузка данных…</div>
-</div>
-</div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<main id="app">Загрузка магазина…</main><nav id="nav" hidden></nav><dialog id="modal"></dialog><div id="toast" hidden></div>
 <script>
-const API_BASE = "./api";
-
-let state = null;
-
-function flash(msg, kind){
-  const el = document.getElementById("flashAlert");
-  el.textContent = msg;
-  el.className = "alert alert-" + (kind === "danger" ? "danger" : "info") + " py-2 mt-3";
-  el.style.display = "block";
-  setTimeout(()=>{ el.style.display = "none"; }, 4000);
+const app=document.querySelector('#app'),nav=document.querySelector('#nav'),modal=document.querySelector('#modal'),toast=document.querySelector('#toast');
+const tg=window.Telegram?.WebApp, groups=['Все','Проекты','Моды','Лаунчер','Реклама'];
+let state,tab=new URLSearchParams(location.search).get('tab')||'shop',category='Все',promo='',rate=0,noticeTimer;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(label,action,klass='')=>'<button class="'+klass+'" data-do="'+esc(action)+'">'+esc(label)+'</button>';
+function notify(msg){toast.hidden=false;toast.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>toast.hidden=true,3800)}
+async function api(action,fields={}){
+ const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Telegram-Data':tg?.initData||''},body:JSON.stringify({...fields,action})});
+ const data=await res.json();if(!res.ok)throw Error(data.error||'Ошибка соединения');return data;
 }
-
-function get_csrf(){
-  const m = document.cookie.match(/_csrf=([^;]+)/);
-  return m ? decodeURIComponent(m[1]) : "";
-}
-
-function set_csrf(v){
-  document.cookie = "_csrf=" + encodeURIComponent(v) + "; path=/";
-}
-
-/* ---------- простой редирект ---------- */
-function redirectTo(hash){
-  if(hash.startsWith("#")) location.hash = hash;
-  else location.hash = "#" + hash;
-}
-
-/* ---------- внутренняя навигация ---------- */
-function showSection(name, payload){
-  const body = document.getElementById("contentBody");
-  if(name === "login"){
-    body.innerHTML = `
-<form method="post" action="${API_BASE}/login" class="card p-4" style="width:320px;background:#1d2018;margin:0 auto">
-<h4 class="mb-3 text-center">🔐 Админ-панель</h4>
-<input type="hidden" name="_csrf" value="${state.csrf}">
-<input type="password" name="password" class="form-control mb-3" placeholder="Пароль" autofocus required>
-<button class="btn btn-success w-100">Войти</button>
-</form>`;
-    return;
-  }
-  if(name === "index"){
-    const s = state.s;
-    const recent = (state.recent || []).map(o => `
-<tr>
-<td>${o.id}</td>
-<td><a href="index.html#user=${o.user_id}">${o.name || o.user_id}</a></td>
-<td>${o.product}</td>
-<td>${o.price}⭐</td>
-<td>${o.date}</td>
-<td>${STATUS[o.status] || o.status}</td>
-</tr>`).join("");
-    body.innerHTML = `
-<h4>📊 Статистика</h4>
-<div class="row g-3 mb-4">
-<div class="col-6 col-md-4 col-xl-2"><div class="card p-3"><div class="text-secondary small">Пользователей</div><div class="fs-3">${s.users}</div></div></div>
-<div class="col-6 col-md-4 col-xl-2"><div class="card p-3"><div class="text-secondary small">Заказов всего</div><div class="fs-3">${s.orders}</div></div></div>
-<div class="col-6 col-md-4 col-xl-2"><div class="card p-3"><div class="text-secondary small">Новых заказов</div><div class="fs-3">${s.new}</div></div></div>
-<div class="col-6 col-md-4 col-xl-2"><div class="card p-3"><div class="text-secondary small">Выручка, ⭐</div><div class="fs-3">${s.revenue}</div></div></div>
-<div class="col-6 col-md-4 col-xl-2"><div class="card p-3"><div class="text-secondary small">Пополнений, ⭐</div><div class="fs-3">${s.topups}</div></div></div>
-<div class="col-6 col-md-4 col-xl-2"><div class="card p-3"><div class="text-secondary small">Балансы юзеров, ⭐</div><div class="fs-3">${s.balances}</div></div></div>
-</div>
-<h5>Последние заказы</h5>
-<div class="table-responsive"><table class="table table-sm align-middle">
-<tr><th>#</th><th>Клиент</th><th>Товар</th><th>Цена</th><th>Дата</th><th>Статус</th></tr>
-${recent}
-</table></div>
-<div class="mt-3"><button class="btn btn-sm btn-outline-secondary" onclick="editStateRaw()">Показать/raw данные</button></div>`;
-    return;
-  }
-  if(name === "users"){
-    const term = state.userQuery || "";
-    const rows = (state.users || []).map(u => `
-<tr>
-<td>${u.id}</td>
-<td>${u.name}</td>
-<td>${u.balance}⭐</td>
-<td>${u.created}</td>
-<td><a class="btn btn-sm btn-outline-success" href="index.html#user=${u.id}">Открыть</a></td>
-</tr>`).join("");
-    body.innerHTML = `
-<h4>👥 Пользователи</h4>
-<form onsubmit="return false" class="row g-2 mb-3">
-<div class="col-auto"><input id="userQ" value="${term}" class="form-control" placeholder="ID или имя"></div>
-<div class="col-auto"><button class="btn btn-secondary" onclick="filterUsers()">Найти</button></div>
-</form>
-<div class="table-responsive"><table class="table table-sm align-middle">
-<tr><th>ID</th><th>Имя</th><th>Баланс</th><th>Регистрация</th><th></th></tr>
-${rows || "<tr><td class='text-secondary'>Нет пользователей</td></tr>"}
-</table></div>`;
-    return;
-  }
-  if(name === "user" && payload){
-    const u = payload;
-    const orders = (state.orders || []).filter(o => o.user_id === u.id).slice(0, 50);
-    const topups = (state.topups || []).filter(t => t.user_id === u.id).slice(0, 50);
-    const csrf = get_csrf();
-    const refs = (state.users||[]).filter(x=>x.referrer===u.id).length;
-    body.innerHTML = `
-<h4>👤 ${u.name} <small class="text-secondary">ID ${u.id}</small></h4>
-<p>Баланс: <b>${u.balance}⭐</b> · Регистрация: ${u.created} · Рефералов: ${refs}</p>
-<div class="row g-3">
-<div class="col-lg-4"><div class="card p-3">
-<h6>💰 Баланс</h6>
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<input type="number" name="amount" class="form-control mb-2" placeholder="Сумма (минус = списать)" required>
-<select name="mode" class="form-select mb-2">
-<option value="add">Начислить / списать</option>
-<option value="set">Установить точно</option>
-</select>
-<div class="form-check mb-2">
-<input class="form-check-input" type="checkbox" name="notify" value="1" checked id="n1">
-<label class="form-check-label" for="n1">Уведомить в боте</label>
-</div>
-<button class="btn btn-success w-100">Применить</button>
-</form>
-</div></div>
-<div class="col-lg-4"><div class="card p-3">
-<h6>🎁 Выдать товар бесплатно</h6>
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<input type="number" name="product_id" class="form-control mb-2" placeholder="ID товара (см. раздел Товары)" required>
-<div class="form-check mb-2">
-<input class="form-check-input" type="checkbox" name="notify" value="1" checked id="n2">
-<label class="form-check-label" for="n2">Уведомить в боте</label>
-</div>
-<button class="btn btn-success w-100">Выдать</button>
-</form>
-</div></div>
-<div class="col-lg-4"><div class="card p-3">
-<h6>✉️ Сообщение в бота</h6>
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<textarea name="text" class="form-control mb-2" rows="3" required></textarea>
-<button class="btn btn-success w-100">Отправить</button>
-</form>
-</div></div>
-</div>
-<div class="row g-3 mt-1">
-<div class="col-lg-6"><div class="card p-3">
-<h6>Имя</h6>
-<form onsubmit="return postForm(this)" class="d-flex gap-2">
-<input type="hidden" name="_csrf" value="${csrf}">
-<input name="name" value="${u.name}" class="form-control">
-<button class="btn btn-secondary">Сохранить</button>
-</form>
-<form onsubmit="return postForm(this)" class="mt-3">
-<input type="hidden" name="_csrf" value="${csrf}">
-<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить пользователя?')">Удалить пользователя</button>
-</form>
-</div></div>
-</div>
-<h5 class="mt-4">Заказы</h5>
-<table class="table table-sm">
-${orders.length ? orders.map(o=>`
-<tr>
-<td>#${o.id}</td>
-<td>${o.product}</td>
-<td>${o.price}⭐</td>
-<td>${o.date}</td>
-<td>${STATUS[o.status] || o.status}</td>
-</tr>`).join("") : "<tr><td class='text-secondary'>Нет заказов</td></tr>"}
-</table>
-<h5>Пополнения</h5>
-<table class="table table-sm">
-${topups.length ? topups.map(t=>`
-<tr>
-<td>+${t.amount}⭐</td>
-<td>${t.date}</td>
-</tr>`).join("") : "<tr><td class='text-secondary'>Нет пополнений</td></tr>"}
-</table>`;
-    return;
-  }
-  if(name === "orders"){
-    const st = state.orderStatus || "";
-    const csrf = get_csrf();
-    const rowsHtml = (state.orders || []).map(o => `
-<tr>
-<td>${o.id}</td>
-<td><a href="index.html#user=${o.user_id}">${o.name || o.user_id}</a></td>
-<td>${o.product}</td>
-<td>${o.price}⭐</td>
-<td>${o.date}</td>
-<td>${STATUS[o.status] || o.status}</td>
-<td class="text-nowrap">
-${o.status==='new'
-  ? `<form onsubmit="return postForm(this)"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn-sm btn-success">Выдать</button></form>`
-  : ""}
-${o.status!=='refunded'
-  ? `<form onsubmit="return postForm(this)"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn-sm btn-warning" onclick="return confirm('Вернуть деньги?')">Возврат</button></form>`
-  : ""}
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить запись?')">✕</button>
-</form>
-</td>
-</tr>`).join("");
-    const statusBtns = Object.entries(STATUS).map(([k,v])=>`
-<a class="btn btn-sm btn-outline-secondary ${st===k?'active':''}" href="index.html#orders${st?'/'+k:''}">${v}</a>`).join("");
-    body.innerHTML = `
-<h4>🧾 Заказы</h4>
-<div class="mb-3 btn-group">
-<a class="btn btn-sm btn-outline-secondary ${!st?'active':''}" href="index.html#orders">Все</a>
-${statusBtns}
-</div>
-<div class="table-responsive"><table class="table table-sm align-middle">
-<tr><th>#</th><th>Клиент</th><th>Товар</th><th>Цена</th><th>Дата</th><th>Статус</th><th>Действия</th></tr>
-${rowsHtml}
-</table></div>`;
-    return;
-  }
-  if(name === "categories"){
-    const csrf = get_csrf();
-    const rowsHtml = (state.categories || []).map(c => `
-<tr>
-<td>${c.id}</td>
-<td>
-<form onsubmit="return postForm(this)" class="d-flex gap-2">
-<input type="hidden" name="_csrf" value="${csrf}">
-<input name="name" value="${c.name}" class="form-control form-control-sm">
-<button class="btn btn-sm btn-secondary">OK</button>
-</form>
-</td>
-<td>${c.cnt}</td>
-<td>
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить категорию вместе с товарами?')">Удалить</button>
-</form>
-</td>
-</tr>`).join("");
-    body.innerHTML = `
-<h4>📖 Категории</h4>
-<form onsubmit="return postForm(this)" class="row g-2 mb-3">
-<input type="hidden" name="_csrf" value="${csrf}">
-<div class="col-auto"><input name="name" class="form-control" placeholder="Новая категория" required></div>
-<div class="col-auto"><button class="btn btn-success">Добавить</button></div>
-</form>
-<table class="table align-middle">
-<tr><th>ID</th><th>Название</th><th>Товаров</th><th></th></tr>
-${rowsHtml || "<tr><td class='text-secondary'>Нет категорий</td></tr>"}
-</table>`;
-    return;
-  }
-  if(name === "products"){
-    const csrf = get_csrf();
-    const catsOpt = (state.categories || []).map(c => `<option value="${c.id}">${c.name}</option>`).join("");
-    const rowsHtml = (state.products || []).map(p => `
-<tr>
-<td>${p.id}</td>
-<td><select form="f${p.id}" name="category_id" class="form-select form-select-sm">${catsOpt}</select></td>
-<td><input form="f${p.id}" name="name" value="${p.name}" class="form-control form-control-sm"></td>
-<td><input form="f${p.id}" name="price" type="number" value="${p.price}" class="form-control form-control-sm" style="width:90px"></td>
-<td><input form="f${p.id}" name="stock" type="number" value="${p.stock}" class="form-control form-control-sm" style="width:90px"></td>
-<td class="text-nowrap">
-<form id="f${p.id}" onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<button class="btn btn-sm btn-success">💾</button>
-</form>
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить товар?')">✕</button>
-</form>
-</td>
-</tr>`).join("");
-    body.innerHTML = `
-<h4>🛒 Товары</h4>
-<form onsubmit="return postForm(this)" class="row g-2 mb-4">
-<input type="hidden" name="_csrf" value="${csrf}">
-<div class="col-md-3"><select name="category_id" class="form-select">${catsOpt || "<option>-</option>"}</select></div>
-<div class="col-md-4"><input name="name" class="form-control" placeholder="Название" required></div>
-<div class="col-md-2"><input name="price" type="number" class="form-control" placeholder="Цена ⭐" required></div>
-<div class="col-md-2"><input name="stock" type="number" class="form-control" placeholder="Остаток" value="999"></div>
-<div class="col-md-1"><button class="btn btn-success w-100">+</button></div>
-</form>
-<div class="table-responsive"><table class="table table-sm align-middle">
-<tr><th>ID</th><th>Категория</th><th>Название</th><th>Цена ⭐</th><th>Остаток</th><th></th></tr>
-${rowsHtml || "<tr><td class='text-secondary'>Нет товаров</td></tr>"}
-</table></div>`;
-    return;
-  }
-  if(name === "coupons"){
-    const csrf = get_csrf();
-    const rowsHtml = (state.coupons || []).map(c => `
-<tr>
-<td><code>${c.code}</code></td>
-<td>${c.amount}⭐</td>
-<td>${c.uses_left}</td>
-<td>${c.used}</td>
-<td>
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить купон?')">Удалить</button>
-</form>
-</td>
-</tr>`).join("");
-    body.innerHTML = `
-<h4>🎟 Купоны</h4>
-<form onsubmit="return postForm(this)" class="row g-2 mb-4">
-<input type="hidden" name="_csrf" value="${csrf}">
-<div class="col-md-3"><input name="code" class="form-control" placeholder="Код" required></div>
-<div class="col-md-3"><input name="amount" type="number" class="form-control" placeholder="Сумма ⭐" required></div>
-<div class="col-md-3"><input name="uses" type="number" class="form-control" placeholder="Кол-во активаций" required></div>
-<div class="col-md-3"><button class="btn btn-success">Создать / обновить</button></div>
-</form>
-<table class="table align-middle">
-<tr><th>Код</th><th>Сумма</th><th>Осталось</th><th>Активировано</th><th></th></tr>
-${rowsHtml || "<tr><td class='text-secondary'>Нет купонов</td></tr>"}
-</table>`;
-    return;
-  }
-  if(name === "topups"){
-    const rowsHtml = (state.topups || []).map(t => `
-<tr>
-<td>${t.id}</td>
-<td><a href="index.html#user=${t.user_id}">${t.name || t.user_id}</a></td>
-<td>+${t.amount}⭐</td>
-<td>${t.date}</td>
-</tr>`).join("");
-    body.innerHTML = `
-<h4>💰 История пополнений</h4>
-<table class="table table-sm">
-<tr><th>#</th><th>Пользователь</th><th>Сумма</th><th>Дата</th></tr>
-${rowsHtml || "<tr><td class='text-secondary'>Нет пополнений</td></tr>"}
-</table>`;
-    return;
-  }
-  if(name === "broadcast"){
-    const csrf = get_csrf();
-    const resultHtml = state.broadcastResult ? `<div class="alert alert-success">${state.broadcastResult}</div>` : "";
-    body.innerHTML = `
-<h4>📢 Рассылка</h4>
-<p class="text-secondary">Получателей: ${state.s?.users ?? 0}</p>
-${resultHtml}
-<form onsubmit="return postForm(this)">
-<input type="hidden" name="_csrf" value="${csrf}">
-<textarea name="text" rows="6" class="form-control mb-3" placeholder="Текст сообщения" required></textarea>
-<button class="btn btn-success">Отправить всем</button>
-</form>`;
-    return;
-  }
-  if(name === "settings"){
-    const csrf = get_csrf();
-    const items = DEFAULTS.map(k => [k, LABELS[k], (state.settings||{})[k] || DEFAULTS_VALUES[k]]);
-    const bodyHtml = items.map(([k,label,val]) => `
-<div class="mb-3">
-<label class="form-label">${label}</label>
-${k==="greeting"||k==="service_text"
-  ? `<textarea name="${k}" rows="3" class="form-control">${val}</textarea>`
-  : `<input name="${k}" value="${val}" class="form-control">`}
-</div>`).join("");
-    body.innerHTML = `
-<h4>⚙️ Настройки бота</h4>
-<form onsubmit="return postForm(this)" style="max-width:700px">
-<input type="hidden" name="_csrf" value="${csrf}">
-${bodyHtml}
-<button class="btn btn-success">Сохранить</button>
-</form>`;
-    return;
-  }
-  body.innerHTML = `<div class="text-center text-secondary">Страница не найдена</div>`;
-}
-
-const STATUS = { new:"🆕 Новый", done:"✅ Выдан", refunded:"↩️ Возврат" };
-
-const DEFAULTS = [
-  "greeting","shop_name","created","chat_url","channel_url","rules_url","support","service_text","ref_bonus"
+const refresh=async()=>{state=await api('state')};
+function header(){return '<header class="store-brand"><img src="/welcome.jpg" alt=""><div><h1>LONEXS SHOP</h1><small>Проекты, заказы и управление — в одном месте</small></div></header>'}
+const tabs=[
+ ['shop','Магазин','<path d="M3 9l2-6h14l2 6v1a3 3 0 0 1-5 2 3 3 0 0 1-4 0 3 3 0 0 1-4 0 3 3 0 0 1-5-2z"/><path d="M5 13v8h14v-8m-9 8v-6h4v6"/>'],
+ ['orders','Заказы','<path d="M5.5 2.5h13V22l-3.3-2-3.2 2-3.2-2-3.3 2zM9 7h6m-6 4h6m-6 4h4"/>'],
+ ['projects','Проекты','<rect x="2" y="6" width="20" height="15" rx="3"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6m-8 6h8m-8 4h5"/>']
 ];
-const LABELS = {
-  greeting:"Приветствие (/start), {name} — имя пользователя",
-  shop_name:"Название магазина",
-  created:"Дата создания",
-  chat_url:"Ссылка на чат",
-  channel_url:"Ссылка на канал",
-  rules_url:"Ссылка на правила",
-  support:"Бот поддержки",
-  service_text:"Текст «О сервисе»",
-  ref_bonus:"Бонус за реферала (⭐)"
-};
-const DEFAULTS_VALUES = {
-  greeting:"Привет {name}! Ты попал в магазин Grand SAMP Shop. Тут ты можешь приобрести донат, виртуальную валюту и многое многое другое 🔥",
-  shop_name:"Grand SAMP shop",
-  created:"2025-11-07",
-  chat_url:"https://t.me/your_chat",
-  channel_url:"https://t.me/your_channel",
-  rules_url:"https://t.me/your_channel/3",
-  support:"@grandsampsupport_bot",
-  service_text:"Бот создан на Python + aiogram 3.",
-  ref_bonus:"5"
-};
-
-function postForm(form){
-  const data = new FormData(form);
-  const csrf = form.querySelector('input[name="_csrf"]');
-  if(csrf) data.set("_csrf", csrf.value);
-  const url = form.action || (API_BASE + location.hash.replace("#",""));
-  fetch(url, { method:"POST", body:data })
-    .then(r=>r.json().catch(()=>({ flash:"Сохранено" })))
-    .then(j=>{
-      if(j && j.error){ flash(j.error, "danger"); }
-      else if(j && j.flash){ flash(j.flash, "info"); }
-      else { flash("Сохранено"); }
-      if(j && j.redirect){ redirectTo(j.redirect); return; }
-      loadState();
-    })
-    .catch(()=>flash("Ошибка сети", "danger"));
-  return false;
+const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
+const icons=[tabs[0][2],tabs[2][2],'<path d="M21 4a6 6 0 0 1-7.8 7.5l-8.1 8.1a2.1 2.1 0 0 1-3-3l8.1-8.1A6 6 0 0 1 18 2l-4 4 3 3z"/>','<rect x="6.5" y="1" width="11" height="22" rx="2"/><path d="M11 19h2"/>','<path d="M3 9h5l12-5v15L8 14H3zm5 5 2 7H7l-2-7m3-5v5"/>'].map(icon);
+const tagIcon=icon('<path d="M3 4h8l10 10-7 7L3 10z"/><circle cx="7.5" cy="7.5" r="1"/>');
+function navigation(){
+ nav.hidden=false;nav.setAttribute('aria-label','Основная навигация');
+ nav.innerHTML=tabs.map(([id,name,icon])=>'<button type="button" data-do="'+id+'"'+(id===tab?' class="on" aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg><span>'+name+'</span></button>').join('');
 }
-
-async function loadState(){
+const imgFiles=p=>(p.images||'').split(',').filter(Boolean);
+const product=id=>state.products.find(p=>p.id===Number(id));
+const price=p=>Math.round(p.price*(100-rate)/100)+' ₽';
+function shop(){
+ const items=state.products.filter(p=>p.active&&(category==='Все'||p.cat===category));
+ app.innerHTML=header()+'<section class="card promo-card"><div class="promo-copy"><i>'+tagIcon+'</i><div><h3>Есть промокод?</h3><small>Активируйте скидку перед покупкой</small></div></div><form id="promo" class="row"><input name="code" placeholder="Введите промокод" maxlength="48" required value="'+esc(promo)+'"><button class="primary">Применить</button></form>'+(rate?'<small>Скидка '+rate+'%</small>':'')+'</section><div class="cats">'+groups.map((g,i)=>'<button data-do="cat:'+i+'" class="'+(g===category?'on':'')+'">'+icons[i]+'<span>'+g+'</span>'+'</button>').join('')+'</div><div class="between"><h2>'+esc(category==='Все'?'Все товары':category)+'</h2><small>Товаров: '+items.length+'</small></div><div class="grid">'+items.map(p=>'<article class="card item">'+(imgFiles(p).length?'<img class="thumb" src="/media/'+encodeURIComponent(imgFiles(p)[0])+'">':'<div class="blank"></div>')+'<div class="pad"><h3>'+esc(p.title)+'</h3><strong>'+price(p)+'</strong>'+button('←  Подробнее','detail:'+p.id,'primary')+'</div></article>').join('')+'</div>';
+}
+function detail(id){
+ const p=product(id);app.innerHTML=button('←  Каталог','shop','link')+'<section class="card">'+(imgFiles(p).length?'<div class="gallery">'+imgFiles(p).map((f,i)=>'<img loading="lazy" alt="Скриншот '+(i+1)+'" src="/media/'+encodeURIComponent(f)+'">').join('')+'</div><small>Листайте скриншоты свайпом</small>':'')+'<h1>'+esc(p.title)+'</h1><small>'+esc(p.cat)+'</small><div>'+p.details.split('\n').map(s=>'<div class="feature">'+esc(s)+'</div>').join('')+'</div>'+(['Проекты','Моды'].includes(p.cat)?button('Что такое PWN?','pwn','link'):'')+'<div class="between">Стоимость товара <strong>'+price(p)+'</strong></div>'+button('Оплатить','buy:'+p.id,'primary wide')+'</section>';window.scrollTo(0,0)
+}
+function orderCard(o,manage=false){return '<section class="card stack"><small>#'+o.id+' · '+esc(o.status)+'</small><h3>'+esc(o.title)+'</h3><strong>'+o.price+' ₽</strong><p class="bubble">'+esc(o.note)+'</p>'+(manage?'<select data-status="'+o.id+'">'+['Новый','В работе','Готов','Отменён'].map(s=>'<option '+(s===o.status?'selected':'')+'>'+s+'</option>').join('')+'</select>':'')+'</section>'}
+function ticketCard(t){return '<div class="card between"><div><small>#'+t.id+' · '+(t.closed?'Закрыто':'Открыто')+'</small><h3>'+esc(t.subject)+'</h3></div>'+button('Читать','thread:'+t.id)+'</div>'}
+function render(){navigation();window.scrollTo(0,0);
+ if(tab==='reviews'){app.innerHTML=header()+'<h2>Отзывы покупателей</h2><div id="reviews">Загрузка…</div>';showReviews();return}
+ if(tab==='shop')return shop();
+ if(tab==='support'){app.innerHTML=header()+'<section class="card stack"><h2>❤️ Поддержка</h2><p>Есть вопросы к нам? Нажмите «Написать в поддержку».</p><p>Если вопрос связан с оплатой, укажите номер заказа и опишите ситуацию.</p>'+button('Написать в поддержку','tickets','primary')+button('Пользовательское соглашение','terms')+button('Политика конфиденциальности','privacy')+button('Вернуться в магазин','shop')+'</section>';return}
+ if(tab==='privacy'||tab==='terms'){app.innerHTML=header()+'<article class="card legal">'+(tab==='privacy'?'<h2>Политика конфиденциальности</h2><h3>Вход через Telegram</h3><p>Магазин проверяет данные входа, подписанные Telegram. Ваш Telegram ID связывает заказы и обращения с аккаунтом. Имя пользователя используется при первоначальной привязке владельца магазина.</p><h3>Заказы и поддержка</h3><p>На сервере сохраняются номера заказов, выбранные товары, цены, статусы, обращения и ответы. Администратор использует эти сведения для обслуживания заказов. Бот присылает уведомления через Telegram.</p><h3>Отзывы</h3><p>После публикации посетители видят текст отзыва, название товара и дату. Публикуйте только сведения, которыми готовы поделиться.</p><h3>Ваши данные</h3><p>Запрос на ознакомление, исправление или удаление данных можно отправить в поддержку с аккаунта, с которого оформляли заказ. Укажите, о каких данных идёт речь. Пароли и коды входа для этого не нужны.</p>':'<h2>Пользовательское соглашение</h2><h3>Выбор товара</h3><p>Проверьте название, версию, состав товара и итоговую цену с учётом промокода. Если комплектация вызывает вопросы, уточните её у поддержки до заказа.</p><h3>Оформление</h3><p>Выбор способа создаёт заявку и открывает канал @lonexsstudio. Переход бесплатный. Номер заявки и её статус доступны во вкладке «Заказы». Порядок получения товара можно уточнить у администратора.</p><h3>Отмена, возврат и ошибки</h3><p>Если товар не получен, вы хотите отменить заказ или запросить возврат, укажите номер заказа и опишите ситуацию в поддержке. Не отправляйте пароли, коды подтверждения и полные реквизиты карт.</p><h3>Отзывы</h3><p>После выполнения заказа можно оставить отзыв о товаре. Описывайте собственный опыт и не публикуйте персональные данные других людей.</p>')+'</article>'+button('Написать в поддержку','tickets')+button('Вернуться в магазин','shop');return}
+ if(tab==='tickets'){app.innerHTML=header()+'<h2>Поддержка Lonexs</h2><form id="ticket" class="card stack"><label>Новое обращение<textarea name="body" maxlength="2000" placeholder="Опишите вопрос" required></textarea></label><button class="primary">Отправить</button></form>'+state.tickets.filter(t=>t.uid===state.uid).map(ticketCard).join('');return}
+ if(tab==='admin'&&state.admin){app.innerHTML=header()+'<h2>Управление магазином</h2><section class="card stack"><h3>Каталог</h3>'+button('Добавить товар','edit:0','primary')+state.products.map(p=>button((p.active?'':'Скрыт · ')+p.title+' · '+p.price+' ₽','edit:'+p.id)).join('')+'</section><section class="card"><h3>Промокоды</h3><p>'+state.promos.map(p=>esc(p.code)+' · '+p.discount+'%').join(', ')+'</p><form id="adminpromo" class="stack"><label>Код<input name="code" required maxlength="48"></label><label>Скидка, % (0 — удалить)<input name="discount" type="number" min="0" max="100" required></label><button>Сохранить</button></form></section><h2>Обращения</h2>'+(state.tickets.map(ticketCard).join('')||'<p>Обращений пока нет.</p>')+'<h2>Заказы клиентов</h2>'+(state.orders.map(o=>orderCard(o,true)).join('')||'<p>Заказов пока нет.</p>');return}
+ if(tab==='admin'){app.innerHTML=header()+'<p>Управление доступно владельцу магазина.</p>';return}
+ const projects=tab==='projects',list=state.orders.filter(o=>o.uid===state.uid&&(!projects||(o.cat==='Проекты'&&o.status==='Готов')));
+ app.innerHTML=header()+'<h2>'+(projects?'Мои проекты':'Мои заказы')+'</h2>'+(list.map(o=>orderCard(o)).join('')||'<p class="card muted">'+(projects?'У этого аккаунта пока нет готовых проектов.':'У вас пока нет заказов.')+'</p>');
+}
+function dialog(html){modal.innerHTML='<div class="between"><h3>Lonexs</h3>'+button('Закрыть','dismiss','link')+'</div>'+html;modal.showModal()}
+async function thread(id){const data=await api('thread',{id});app.innerHTML=button('←  Назад',tab==='admin'?'admin':'support','link')+'<h2>Обращение #'+id+'</h2>'+data.messages.map(m=>'<div class="card '+(m.staff?'staff':'')+'"><small>'+(m.staff?'Поддержка':'Покупатель')+' · '+new Date(m.created*1000).toLocaleString('ru')+'</small><p class="bubble">'+esc(m.body)+'</p></div>').join('')+(data.ticket.closed?'<p>Обращение закрыто</p>':'<form id="reply" data-id="'+id+'" class="card stack"><textarea name="body" placeholder="Ответ" required maxlength="2000"></textarea><button class="primary">Ответить</button></form>'+button('Закрыть обращение','close:'+id));}
+function edit(id){const p=product(id)||{active:1};dialog('<form id="edit" data-id="'+id+'" class="stack"><label>Название<input name="title" value="'+esc(p.title)+'" maxlength="120" required></label><label>Категория<select name="cat">'+groups.slice(1).map(c=>'<option '+(p.cat===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label><label>Цена, ₽<input type="number" name="price" value="'+esc(p.price)+'" min="1" max="10000000" required></label><label>Описание, по пункту на строку<textarea name="details" maxlength="6000" required>'+esc(p.details)+'</textarea></label><label>Добавить фото в начало галереи<input type="file" name="image" accept="image/*"></label><label><span><input style="width:auto" type="checkbox" name="active" '+(p.active?'checked':'')+'> Показывать в каталоге</span></label><button class="primary">Сохранить</button></form>')}
+modal.addEventListener('close',()=>modal.classList.remove('payment'));
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-do]');if(!b)return;const [act,id]=b.dataset.do.split(':');
+ try{
+ if(act==='dismiss')return modal.close();
+ if(act==='tickets'||act==='support'){
+  const dest='https://t.me/ramerussiashop_bot?start=support';
+  if(tg?.openTelegramLink)tg.openTelegramLink(dest);else location.assign(dest);
+  return
+ }
+ if(act==='cat'){category=groups[id];return shop()}
+ if(act==='detail')return detail(id);
+ if(act==='edit')return edit(id);
+ if(act==='thread')return await thread(id);
+ if(act==='close'){await api('close',{id});return await thread(id)}
+ if(act==='pwn')return dialog('<h2>Что такое PWN?</h2><p>Версия PWN включает исходный код игрового мода. Его можно редактировать и компилировать. Версия AMX содержит скомпилированный мод для запуска на сервере.</p>');
+ if(act==='buy'){
+  const p=product(id);modal.classList.add('payment');modal.dataset.product=id;modal.dataset.nonce=crypto.randomUUID();
+  modal.innerHTML='<div class="stack"><div class="coin">₽</div><h2>'+esc(p.title)+'</h2><p>К оплате: <strong>'+price(p)+'</strong></p><small>Оба способа откроют канал @lonexsstudio. Переход без списания средств.</small>'+button('СБП','pay:sbp')+button('Криптовалюта','pay:crypto')+button('Отмена','dismiss')+'</div>';modal.showModal();return
+ }
+ if(act==='pay'){
+  const controls=modal.querySelectorAll('button');controls.forEach(el=>el.disabled=true);
   try{
-    const r = await fetch(API_BASE + "/");
-    if(!r.ok){
-      const j = await r.json().catch(()=>({}));
-      if(j && j.redirect){ redirectTo(j.redirect); return; }
-      flash("Не удалось загрузить данные", "danger");
-      return;
-    }
-    const j = await r.json();
-    if(j.csrf) set_csrf(j.csrf);
-    state = j;
-    showSectionFromHash();
-  }catch(e){
-    flash("Ошибка загрузки: " + e.message, "danger");
-  }
+   await api('buy',{id:modal.dataset.product,code:promo,nonce:modal.dataset.nonce,note:'Способ: '+(id==='sbp'?'СБП':'Криптовалюта')});
+   modal.close();tab='orders';const dest='https://t.me/lonexsstudio';
+   if(tg?.openTelegramLink)tg.openTelegramLink(dest);else location.assign(dest);
+   await refresh();render();
+  }finally{controls.forEach(el=>el.disabled=false)}
+  return
+ }
+ tab=act;await refresh();render();
+ }catch(err){notify(err.message)}
+});
+document.addEventListener('change',async e=>{if(e.target.dataset.status)try{await api('status',{id:e.target.dataset.status,status:e.target.value});notify('Статус сохранён')}catch(err){notify(err.message);await refresh();render()}});
+async function showReviews(){
+ const container=document.querySelector('#reviews');
+ try{
+ const {items,eligible}=await api('reviews');
+ container.innerHTML=(eligible.length?'<form id="review" class="card stack"><label>Заказ<select name="id">'+eligible.map(o=>'<option value="'+o.id+'">#'+o.id+' · '+esc(o.title)+'</option>').join('')+'</select></label><label>Ваш отзыв<textarea name="body" maxlength="800" required></textarea></label><button class="primary">Опубликовать отзыв</button></form>':'')+
+ (items.length?items.map(r=>'<article class="card"><small>'+esc(r.title)+' · '+new Date(r.created*1000).toLocaleDateString('ru')+'</small><p class="bubble">'+esc(r.body)+'</p></article>').join(''):'<p class="card muted">Пока нет отзывов. Покупатели могут оставить отзыв после выполнения заказа.</p>');
+ }catch(err){container.textContent=err.message}
 }
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),submit=f.querySelector('button');submit.disabled=true;
+ try{
+ if(f.id==='promo'){const r=await api('discount',d);promo=d.code;rate=r.discount;shop();notify('Скидка применена');return}
+ if(f.id==='reply'){await api('reply',{...d,id:f.dataset.id});await thread(f.dataset.id);return}
+ if(f.id==='ticket'){const t=await api('ticket',d);await refresh();await thread(t.id);return}
 
-function showSectionFromHash(){
-  const h = location.hash.replace(/^#/,"") || "index";
-  const parts = h.split("/").filter(Boolean);
-  let name = parts[0] || "index";
-  let payload = null;
+ if(f.id==='edit'){if(d.image?.size){const bitmap=await createImageBitmap(d.image);const scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();d.photo=canvas.toDataURL('image/jpeg',0.8).split(',')[1]}delete d.image;await api('product',{...d,id:Number(f.dataset.id),active:d.active==='on'});modal.close()}
+ if(f.id==='adminpromo')await api('promo',d);
+ if(f.id==='review'){await api('review',d);await showReviews();notify('Отзыв опубликован');return}
+ await refresh();render();notify('Сохранено');
+ }catch(err){notify(err.message)}finally{submit.disabled=false}
+});
+(async()=>{try{tg?.ready();tg?.expand();tg?.setHeaderColor('#110c1c');await refresh();render()}catch(err){app.textContent=err.message}})();
+</script></html>
 
-  if(name === "user" && parts[1]){
-    payload = (state.users || []).find(u => String(u.id) === parts[1]) || null;
-    if(!payload){
-      flash("Пользователь не найден", "danger");
-      payload = { name:"Не найден", id:parts[1], balance:0, created:"-", };
-    }
-  }
-  if(name === "orders" && parts[1]){
-    state.orderStatus = parts[1];
-  }else{
-    state.orderStatus = null;
-  }
-  if(name === "users" && document.getElementById("userQ")){
-    state.userQuery = document.getElementById("userQ").value;
-  }
-  showSection(name, payload);
-}
-
-function filterUsers(){
-  const q = (document.getElementById("userQ").value || "").trim().toLowerCase();
-  if(!q){
-    state.userQuery = "";
-    showSectionFromHash();
-    return;
-  }
-  state.users = (state.users || []).filter(u =>
-    String(u.id).includes(q) || (u.name||"").toLowerCase().includes(q)
-  );
-  showSectionFromHash();
-}
-
-function editStateRaw(){
-  const body = document.getElementById("contentBody");
-  body.innerHTML = `
-<h4 class="mb-3">Данные (JSON)</h4>
-<pre class="mb-3" style="max-height:60vh;overflow:auto">${escapeHtml(JSON.stringify(state, null, 2))}</pre>
-<div class="text-secondary small">Для реального редактирования лучше использовать api.py.</div>`;
-}
-
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-window.addEventListener("hashchange", showSectionFromHash);
-
-(async ()=>{
-  await loadState();
-})();
-</script>
-</body>
-</html>
